@@ -8,12 +8,14 @@
 |---|---|
 | macOS 本地程序、合成数据与安装生命周期 | 通过（macOS 26.5.1 / Python 3.9.6） |
 | 完整私有数据：331 篇 / 7317 条、六个工具及图片 | 通过，校验 3763 个引用来源文件 |
-| Windows / macOS / Linux GitHub CI 合成数据测试 | 发布后记录实际运行结果 |
+| Windows / macOS / Linux GitHub CI 合成数据测试 | 六组全部通过：各 Python 3.9、3.12；每组 13 项测试 |
 | Codex 真实聊天工具调用 | 待验收 |
 | Claude Code 真实聊天工具调用 | 待验收 |
 | Claude Desktop 真实聊天工具调用 | 待验收 |
 | Cursor 真实聊天工具调用 | 待验收 |
 | WorkBuddy Windows / Mac 真实聊天工具调用 | 待验收 |
+
+[CI 运行记录](https://github.com/zhangj1115/biotree-hollow/actions/runs/41758896520) 对应程序代码提交 `a168814`。Windows 另通过 PowerShell 入口测试，Mac/Linux 通过 shell 入口测试。
 
 CI 不含私有数据，也不登录任何 Agent。原型已在 Mac 做过本地检索，但不能代替本次发行包或 Windows 实机测试。
 

@@ -1,17 +1,34 @@
-请在当前 Windows 或 Mac 电脑为 WorkBuddy 安装 biotree-hollow v0.1.0。
-先读取并按下面的通用安装提示语实际完成程序安装、数据校验导入和独立自检：
-https://github.com/zhangj1115/biotree-hollow/blob/main/prompts/INSTALL_AGENT.txt
-客户端固定选择 workbuddy，不要配置 Codex 或其他 Agent。
+请帮我在当前电脑安装 biotree-hollow v0.1.0，并接入 WorkBuddy；客户端固定选择 workbuddy。
 
-运行 install.py install --client workbuddy 后，查看输出的 generated 目录：
-- biotree-hollow-skill.zip 是为这台电脑生成的 Skill 包，在“技能 → 添加技能 → 上传技能”中导入。
-- mcp.json 是本地 stdio 服务配置，含本机 Python、参数和状态目录。通过当前版本的 MCP/连接器入口导入或逐字段填写，然后信任、启用并重连。
-- 私有数据 ZIP 只能通过 import-data 导入，不要上传到 Skill 页面。
+【我提供的两个本地文件：请先把占位内容替换为本机实际完整路径】
+知识库 ZIP：填写 biotree-hollow-data-v0.1.0.zip 的本地完整路径
+知识库校验文件：填写 biotree-hollow-data-v0.1.0.zip.sha256 的本地完整路径
 
-请使用 WorkBuddy 官方文档确认当前界面：
+这两个文件是维护者单独发送给我的，不在 GitHub 上。它们必须已经传到当前电脑，另一台 Mac 上的路径不能直接用于 Windows。
+例如 Windows 文件夹可以是 C:\bioqa-data，Mac 可以是 ~/Downloads。目录只是示例，请使用我填写的实际路径。不要根据程序下载链接拼出数据包的 GitHub 地址。
+
+【程序从 GitHub 下载】
+仓库与说明：https://github.com/zhangj1115/biotree-hollow
+程序 ZIP：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip
+程序校验：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip.sha256
+以上两个下载链接仅用于程序，不包含完整知识库。
+
+请实际完成以下操作：
+1. 确定当前客户端和系统，阅读仓库 docs/INSTALL.md 与 docs/CLIENTS.md。先检查我填写的两个本地数据文件。如果尚未填写或文件不存在，告诉我需要先传入当前电脑，再提供路径；可以继续安装程序，但不能声称知识库已可用。
+2. 下载程序及其校验文件，核对 SHA256，解压到长期保留的短路径。优先复用兼容 Python 3.9+ 和 SQLite FTS5；缺少时按文档建立独立环境，不修改其他分析环境。
+3. 运行 install.py install --client 对应客户端，再运行 install.py import-data --archive "我提供的数据 ZIP 路径" --sha256 "我提供的数据校验文件路径"。Mac 可用 python3 -X utf8，Windows 可用 py -3 -X utf8；Conda 环境使用该环境的 python。不要手工解压数据包，也不要把数据包上传到 Skill 页面。
+4. 保留其他 MCP、Skill 和规则，同名冲突先检查归属并备份。完成客户端需要的配置导入、信任和启用。需要我点击界面时说明准确步骤。
+5. 运行 install.py check，再在当前 Agent 实际调用 get_bio_kb_status、search_bio_qa、read_bio_entry。搜索 BPCells NAMESPACE 和 pthread_create() is 22，阅读原文并给出至少一个完整回答与真实来源引用；对含图条目检查原图。
+6. 分别报告“配置完成”“独立自检通过”“当前 Agent 实际调用通过”。工具暂时不可见时说明重连步骤；用 CLI 检索就明确标注 CLI，不冒充 MCP 已连接。历史修复未在我的环境执行时也应明确说明。
+7. 最后报告安装目录、程序和数据版本、客户端、接入方式及尚未完成的步骤。不公开上传私有数据、原文、截图或配置备份。
+
+【WorkBuddy 的额外操作】
+运行 install.py install --client workbuddy 后，使用输出 generated 目录里的：
+- biotree-hollow-skill.zip：在“技能 → 添加技能 → 上传技能”中导入。
+- mcp.json：在本地 MCP/连接器入口导入，或分别填写 command、args 和 env，然后信任并启用。
+这是安装后为本机生成的配置，不是前面需要我提供的两个知识库数据文件。
+
+若当前版本没有本地 MCP 入口，可以使用已安装 Skill 的 query.py 做 CLI 检索，并明确报告“MCP 尚未连接”。不要猜测并改写 WorkBuddy 内部数据库或未公开设置。
+官方说明：
 https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market
 https://open.workbuddy.cn/docs/connector
-
-不要猜测并改写 WorkBuddy 的内部数据库或未公开配置。若我需要点击界面，请提供准确操作。若当前版本没有可用的本地 MCP 导入入口，可以通过已安装 Skill 的 query.py 调用 CLI 检索，并明确告诉我目前使用 CLI、MCP 尚未连接。
-
-最终用实际工具调用查询 BPCells NAMESPACE 和 pthread_create() is 22，给出完整回答及真实原文引用；查看一张关联原图。区分独立自检通过和 WorkBuddy 当前任务真正使用了工具。不要在未测试时声称 Windows/Mac 或所有客户端均已通过。

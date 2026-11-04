@@ -13,8 +13,8 @@
 ## 新手从这里开始
 
 1. 从 [v0.1.0 Release](https://github.com/zhangj1115/biotree-hollow/releases/tag/v0.1.0) 下载 `biotree-hollow-v0.1.0.zip` 与同名 `.sha256`。不要把自动生成的 Source code.zip 当作完整发行包。
-2. 向维护者取得 `biotree-hollow-data-v0.1.0.zip` 和 `.sha256`，保存在本机。
-3. 将 [通用安装提示语](prompts/INSTALL_AGENT.txt) 交给自己的 Agent；WorkBuddy 用户可使用 [WorkBuddy 安装提示语](prompts/WORKBUDDY.txt)。告诉 Agent 数据包在哪、准备接入哪个客户端。
+2. 向维护者取得 `biotree-hollow-data-v0.1.0.zip` 和 `biotree-hollow-data-v0.1.0.zip.sha256`。**这两个数据文件没有公开 GitHub 下载地址**；如果它们在另一台 Mac 上，先通过 U 盘、网盘私密分享等方式传到待安装的 Windows/Mac。
+3. 将 [通用安装提示语](prompts/INSTALL_AGENT.txt) 交给自己的 Agent；WorkBuddy 用户可使用 [WorkBuddy 安装提示语](prompts/WORKBUDDY.txt)。先填写提示语开头的两个数据文件在当前电脑上的完整路径，再交给 Agent；不要填另一台电脑的路径。
 4. 无法让 Agent 执行终端命令时，按 [手动安装说明](docs/INSTALL.md) 操作。
 5. 安装后新开聊天，使用下面的验收问题，并要求实际调用工具、阅读原文和引用来源。
 

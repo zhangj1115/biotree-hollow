@@ -1,17 +1,23 @@
-请帮我在当前电脑安装 biotree-hollow v0.1.0，让当前本地 Agent 可以先检索生信技能树的历史踩坑记录，再回答生信问题并引用原文。
+请帮我在当前电脑安装 biotree-hollow v0.1.0，并接入当前本地 Agent。
 
-仓库：https://github.com/zhangj1115/biotree-hollow
-发行页：https://github.com/zhangj1115/biotree-hollow/releases/tag/v0.1.0
-程序：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip
+【我提供的两个本地文件：请先把占位内容替换为本机实际完整路径】
+知识库 ZIP：填写 biotree-hollow-data-v0.1.0.zip 的本地完整路径
+知识库校验文件：填写 biotree-hollow-data-v0.1.0.zip.sha256 的本地完整路径
+
+这两个文件是维护者单独发送给我的，不在 GitHub 上。它们必须已经传到当前电脑，另一台 Mac 上的路径不能直接用于 Windows。
+例如 Windows 文件夹可以是 C:\bioqa-data，Mac 可以是 ~/Downloads。目录只是示例，请使用我填写的实际路径。不要根据程序下载链接拼出数据包的 GitHub 地址。
+
+【程序从 GitHub 下载】
+仓库与说明：https://github.com/zhangj1115/biotree-hollow
+程序 ZIP：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip
 程序校验：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip.sha256
+以上两个下载链接仅用于程序，不包含完整知识库。
 
-请实际完成安装，不要只解释步骤：
-1. 阅读仓库 README、docs/INSTALL.md 与当前客户端对应的 docs/CLIENTS.md。识别 Windows/Mac 和当前 Agent；若无法确定客户端，只问我接到哪个，不要安装到所有客户端。
-2. 下载程序 ZIP 和校验文件，核对 SHA256，解压到固定短路径。保留已有程序及配置；不要把 GitHub 自动生成的 Source code.zip 当作完整发行包。
-3. 检查已有 Python 3.9+ 和 SQLite FTS5。程序仅使用标准库，优先复用兼容解释器；缺少时依照安装说明建立独立环境，不修改我的 R 或其他分析环境。
-4. 数据不在公开仓库。我会另行提供 biotree-hollow-data-v0.1.0.zip 和同名 .sha256。先在我指定目录查找；未指定时可以检查当前目录或 Downloads，只按确切文件名查找。没有数据包就明确向我要本地路径，先完成程序配置，不要编造下载地址或自动抓取公众号全文。
-5. 使用 install.py install --client 对应客户端；然后使用 import-data --archive 数据ZIP --sha256 校验文件。Windows 用 py -3 -X utf8，Mac 用 python3 -X utf8；Conda 环境使用该环境的 python。命令参数中的路径必须正确引用。
-6. 遇到同名冲突先检查是否属于本项目；属于我自己的旧安装才备份替换。保留其他 MCP、Skill 和规则。WorkBuddy 按专用说明导入本机技能 ZIP 和 MCP 配置，不能把数据 ZIP 当 Skill 上传。需要我操作界面或信任时说明准确步骤。
-7. 运行 install.py check。区分“配置写入”“独立检索通过”和“当前 Agent 已实际调用”。无法在本次聊天发现工具时，告诉我如何新开聊天或重连，不能声称 MCP 已连接。可使用 CLI 排查，但报告中明确这是 CLI。
-8. 接通后实际调用 get_bio_kb_status、search_bio_qa、read_bio_entry；查 BPCells 的 NAMESPACE 错误和 pthread_create() is 22。选择含截图条目调用 read_bio_image。给我至少一个完整回答，附真实文章标题和原文链接，区分历史案例和当前环境推断，不声称历史代码已在我电脑跑通。
-9. 最后报告程序版本、数据版本、安装目录、客户端、接入方式、自检结果、当前聊天连接状态和仍需完成的步骤。不要公开上传全文、截图、数据包或包含凭据的配置日志。
+请实际完成以下操作：
+1. 确定当前客户端和系统，阅读仓库 docs/INSTALL.md 与 docs/CLIENTS.md。先检查我填写的两个本地数据文件。如果尚未填写或文件不存在，告诉我需要先传入当前电脑，再提供路径；可以继续安装程序，但不能声称知识库已可用。
+2. 下载程序及其校验文件，核对 SHA256，解压到长期保留的短路径。优先复用兼容 Python 3.9+ 和 SQLite FTS5；缺少时按文档建立独立环境，不修改其他分析环境。
+3. 运行 install.py install --client 对应客户端，再运行 install.py import-data --archive "我提供的数据 ZIP 路径" --sha256 "我提供的数据校验文件路径"。Mac 可用 python3 -X utf8，Windows 可用 py -3 -X utf8；Conda 环境使用该环境的 python。不要手工解压数据包，也不要把数据包上传到 Skill 页面。
+4. 保留其他 MCP、Skill 和规则，同名冲突先检查归属并备份。完成客户端需要的配置导入、信任和启用。需要我点击界面时说明准确步骤。
+5. 运行 install.py check，再在当前 Agent 实际调用 get_bio_kb_status、search_bio_qa、read_bio_entry。搜索 BPCells NAMESPACE 和 pthread_create() is 22，阅读原文并给出至少一个完整回答与真实来源引用；对含图条目检查原图。
+6. 分别报告“配置完成”“独立自检通过”“当前 Agent 实际调用通过”。工具暂时不可见时说明重连步骤；用 CLI 检索就明确标注 CLI，不冒充 MCP 已连接。历史修复未在我的环境执行时也应明确说明。
+7. 最后报告安装目录、程序和数据版本、客户端、接入方式及尚未完成的步骤。不公开上传私有数据、原文、截图或配置备份。

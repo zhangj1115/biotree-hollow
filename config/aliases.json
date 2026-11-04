@@ -1,0 +1,17 @@
+[
+  {"triggers":["装不上包","安装不了","缺少包","不存在叫","安装失败","there is no package","依赖安装"],"terms":["R包","安装","install.packages","依赖","Bioconductor"]},
+  {"triggers":["h5ad","anndata","seurat对象转换","seurat互换"],"terms":["h5ad","AnnData","Seurat","转换"]},
+  {"triggers":["metadata","meta.data","元信息","表型信息","分组丢失"],"terms":["metadata","meta.data","表型","分组"]},
+  {"triggers":["双细胞","双包体","doublet"],"terms":["doublet","DoubletFinder","scDblFinder","双细胞","双包体"]},
+  {"triggers":["线粒体","mitochondrial","percent.mt"],"terms":["线粒体","percent.mt","质控"]},
+  {"triggers":["去批次","批次效应","整合样本","harmony","integration"],"terms":["批次","整合","Harmony","Seurat"]},
+  {"triggers":["拟时序","pseudotime","monocle","轨迹推断"],"terms":["拟时序","Monocle","轨迹","pseudotime"]},
+  {"triggers":["细胞比例","亚群比例","细胞占比","细胞数量"],"terms":["比例","亚群","样本","生物学重复"]},
+  {"triggers":["通路富集","富集分析","enrichment","gsea","kegg","go富集"],"terms":["富集","KEGG","GO","GSEA","clusterProfiler"]},
+  {"triggers":["细胞注释","细胞类型","marker","标记基因"],"terms":["注释","marker","标记基因","亚群"]},
+  {"triggers":["细胞通讯","cellchat","cell communication"],"terms":["细胞通讯","CellChat","通讯"]},
+  {"triggers":["拷贝数","恶性上皮","infercnv","copykat"],"terms":["拷贝数","inferCNV","CopyKAT","恶性"]},
+  {"triggers":["libstdc++","cxxabi","glibcxx"],"terms":["libstdc++","CXXABI","GLIBCXX","动态库"]},
+  {"triggers":["差异表达","差异基因","deseq2","edger","logfc"],"terms":["差异","DESeq2","edgeR","logFC"]},
+  {"triggers":["下载安装慢","镜像","网络下载","github下载"],"terms":["下载","镜像","GitHub","网络"]}
+]

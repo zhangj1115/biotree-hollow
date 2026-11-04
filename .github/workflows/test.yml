@@ -1,0 +1,25 @@
+name: Distribution tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  synthetic-corpus:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ['3.9', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -X utf8 -m unittest discover -v
+      - name: PowerShell entry point
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./install.ps1 --version
+      - name: Shell entry point
+        if: runner.os != 'Windows'
+        run: sh install.sh --version

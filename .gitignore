@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.sqlite*
+*.db
+*.zip
+*.sha256
+*.jsonl
+*.local.*
+data/
+sources/
+private/
+dist/
+reports/
+references/location.json

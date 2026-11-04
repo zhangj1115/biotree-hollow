@@ -85,6 +85,9 @@ def copy_skill(source, target, state, replace=False):
         if identical:
             return
         backup(target, state)
+        if owned:
+            shutil.copytree(source, target, dirs_exist_ok=True)
+            return
         shutil.rmtree(target)
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copytree(source, target)
@@ -181,7 +184,18 @@ def configure(client, state, apply=True, replace=False, skill_dir=None, mcp_conf
                 args += ['--env', 'BIOTREE_HOLLOW_HOME=' + str(state), NAME, '--', config['command']] + config['args']
                 added = run(prefix, args)
                 if added.returncode:
-                    raise ValueError('MCP 注册失败，请使用生成配置；备份位于 state/backups。' + added.stderr[:500])
+                    restored = False
+                    if exists:
+                        saved_config = current if client == 'codex' else previous.get('config')
+                        if saved_config and saved_config.get('command'):
+                            restore_args = ['mcp', 'add']
+                            if client == 'claude-code':
+                                restore_args += ['--transport', 'stdio', '--scope', 'user']
+                            for key, value in (saved_config.get('env') or {}).items():
+                                restore_args += ['--env', key + '=' + value]
+                            restore_args += [NAME, '--', saved_config['command']] + saved_config.get('args', [])
+                            restored = run(prefix, restore_args).returncode == 0
+                    raise ValueError('MCP 注册失败；原服务恢复状态：%s；备份位于状态目录 backups。' % restored + added.stderr[:300])
             verified = run(prefix, ['mcp','get',NAME] + (['--json'] if client == 'codex' else []))
             if verified.returncode:
                 raise ValueError('MCP 注册后的读取验证失败')
@@ -200,7 +214,8 @@ def configure(client, state, apply=True, replace=False, skill_dir=None, mcp_conf
     if target:
         copy_skill(directory / 'skills' / NAME, target, state, replace)
         record['skill'] = str(target)
-        record['skill_hashes'] = {p.relative_to(target).as_posix(): digest(p) for p in target.rglob('*') if p.is_file()}
+        source_skill = directory / 'skills' / NAME
+        record['skill_hashes'] = {p.relative_to(source_skill).as_posix(): digest(target / p.relative_to(source_skill)) for p in source_skill.rglob('*') if p.is_file()}
     if record['configuration'] != 'written':
         record['configuration'] = 'manual_setup_required'
     write_json(record_file, record)

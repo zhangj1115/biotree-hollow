@@ -133,6 +133,54 @@ class DistributionTest(unittest.TestCase):
         self.assertNotEqual(failed.returncode,0)
         self.assertEqual(self.run_cli('check',root=receiver).returncode,0)
 
+    def test_user_skill_notes_survive_reinstall_and_uninstall(self):
+        config=self.root/'client.json';skills=self.root/'skills'
+        for i in range(2):
+            result=self.run_cli('install','--client','cursor','--mcp-config',config,'--skill-dir',skills)
+            self.assertEqual(result.returncode,0,result.stderr)
+            if i==0:
+                (skills/'biotree-hollow/user-note.txt').write_text('keep me')
+        result=self.run_cli('uninstall','--client','cursor')
+        self.assertEqual(json.loads(result.stdout)['status'],'manual_cleanup_required')
+        self.assertEqual((skills/'biotree-hollow/user-note.txt').read_text(),'keep me')
+
+    def test_codex_registration_repeat_and_failed_replacement_rollback(self):
+        registry = {}
+        calls = []
+        fail_new = [False]
+        def fake_run(prefix, args):
+            calls.append(args)
+            action = args[1]
+            if action == 'get':
+                return subprocess.CompletedProcess(args, 0 if registry else 1,
+                    json.dumps({'transport': registry}) if registry else '', '')
+            if action == 'remove':
+                registry.clear()
+                return subprocess.CompletedProcess(args,0,'','')
+            if action == 'add':
+                split = args.index('--')
+                command = args[split+1]
+                if fail_new[0] and command == sys.executable:
+                    return subprocess.CompletedProcess(args,1,'','synthetic add failure')
+                env = {}
+                for i,value in enumerate(args[:split]):
+                    if value == '--env':
+                        k,v=args[i+1].split('=',1);env[k]=v
+                registry.update(command=command,args=args[split+2:],env=env)
+                return subprocess.CompletedProcess(args,0,'','')
+            raise AssertionError(args)
+        with mock.patch.object(clients,'cli_prefix',return_value=['fake-codex']), mock.patch.object(clients,'run',side_effect=fake_run):
+            clients.configure('codex',self.state,skill_dir=self.root/'skills')
+            first = len([c for c in calls if c[1]=='add'])
+            clients.configure('codex',self.state,skill_dir=self.root/'skills')
+            self.assertEqual(len([c for c in calls if c[1]=='add']),first)
+            registry.clear();registry.update(command='old-python',args=['old.py','mcp'],env={'SAFE_TEST':'value'})
+            (self.state/'clients/codex.json').unlink()
+            fail_new[0] = True
+            with self.assertRaises(ValueError):
+                clients.configure('codex',self.state,replace=True,skill_dir=self.root/'skills')
+            self.assertEqual(registry,{'command':'old-python','args':['old.py','mcp'],'env':{'SAFE_TEST':'value'}})
+
     def test_legacy_skill_backup_preserves_original_data(self):
         legacy=self.root/'legacy/bio-beginner-qa';legacy.mkdir(parents=True)
         (legacy/'SKILL.md').write_text('search_bio_qa')

@@ -22,8 +22,8 @@ from bioqa.text import terms
 
 PUBLIC_DIRS = ('bioqa','config','skills','scripts','tests','docs','prompts','.github')
 PUBLIC_FILES = ('README.md','CHANGELOG.md','SOURCE_NOTES.md','LICENSE','kb.py','install.py','install.ps1','install.sh','.gitignore')
-SENSITIVE = {'key','pass_ticket','uin','exportkey','sessionid','access_token','token','auth','authorization'}
-URL = re.compile(r'https?://[^\s<>"\x27)]+')
+SENSITIVE = {'key','pass_ticket','uin','exportkey','sessionid','wxtoken','access_token','token','auth','authorization'}
+URL = re.compile(r'(?:https?://|(?<![\w/])/mp/)[^\s<>"\x27)]+')
 
 
 def clean_url(match):

@@ -120,6 +120,10 @@ def configure(client, state, apply=True, replace=False, skill_dir=None, mcp_conf
     if not apply:
         return record
     target = None
+    if not workspace and client == 'cursor' and previous.get('rule_path'):
+        workspace = Path(previous['rule_path']).parents[2]
+    if not skill_dir and previous.get('skill') and previous.get('program') == str(PROJECT):
+        skill_dir = Path(previous['skill']).parent
     if skill_dir:
         target = Path(skill_dir).expanduser().resolve() / NAME
     elif client == 'codex':

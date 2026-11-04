@@ -14,7 +14,7 @@ sys.path.insert(0,str(ROOT))
 from bioqa import clients
 from bioqa.storage import digest, extract_verified, import_data, read_json, write_json
 from tests.fixtures import make_dataset, pack
-from scripts.package import program
+from scripts.package import program, sanitize_tree
 
 
 class DistributionTest(unittest.TestCase):
@@ -132,6 +132,14 @@ class DistributionTest(unittest.TestCase):
         failed=self.run_cli('update','--archive',archive,'--sha256','f'*64,root=receiver)
         self.assertNotEqual(failed.returncode,0)
         self.assertEqual(self.run_cli('check',root=receiver).returncode,0)
+
+    def test_export_sanitizes_urls_without_corrupting_json_or_code_quotes(self):
+        original={'body':'run("https://example.org/api?token=sample&x=1")',
+                  'links':['/mp/vote?uin=&key=&pass_ticket=&wxtoken=sample&mid=1']}
+        clean=sanitize_tree(original)
+        self.assertEqual(clean['body'],'run("https://example.org/api?x=1")')
+        self.assertEqual(clean['links'],['/mp/vote?mid=1'])
+        self.assertEqual(json.loads(json.dumps(clean)),clean)
 
     def test_user_skill_notes_survive_reinstall_and_uninstall(self):
         config=self.root/'client.json';skills=self.root/'skills'

@@ -87,7 +87,7 @@ def program(output):
         return finish(stage,output,'RELEASE_MANIFEST.json',{'name':'biotree-hollow','version':__version__,'package_schema':1})
 
 
-def corpus(project,output):
+def corpus(project,output,public=False):
     project = Path(project).resolve()
     old = sqlite3.connect((project/'data/kb.sqlite3').as_uri()+'?mode=ro',uri=True)
     stats = json.loads(old.execute("SELECT value FROM metadata WHERE key='stats'").fetchone()[0])
@@ -153,16 +153,16 @@ def corpus(project,output):
         shutil.copy2(ROOT/'SOURCE_NOTES.md',stage/'SOURCE_NOTES.md')
         meta = {'name':'biotree-hollow-data','data_version':__version__,'schema_version':1,
                 'compatible_program_series':'0.1','articles':stats['articles'],'entries':stats['entries'],
-                'rights':'third_party_sources_not_covered_by_program_license','public_distribution':False}
+                'rights':'third_party_sources_not_covered_by_program_license','public_distribution':public}
         return finish(stage,output,'DATASET.json',meta)
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('kind',choices=['program','private-data'])
+    parser.add_argument('kind',choices=['program','data','private-data'])
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--source-project',type=Path)
     args=parser.parse_args()
-    if args.kind=='private-data' and not args.source_project:
+    if args.kind in ('data','private-data') and not args.source_project:
         parser.error('--source-project is required')
-    print(json.dumps(program(args.output) if args.kind=='program' else corpus(args.source_project,args.output),ensure_ascii=False,indent=2))
+    print(json.dumps(program(args.output) if args.kind=='program' else corpus(args.source_project,args.output,public=args.kind=='data'),ensure_ascii=False,indent=2))

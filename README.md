@@ -8,17 +8,31 @@
 
 ## 先知道这一点
 
-**公开仓库和程序发行包不含完整知识库。** 完整数据包由维护者单独提供，当前包含 331 篇文章、7317 条记录。只有安装 Skill 而未导入数据，无法查询这些历史案例。纯网页版聊天工具不在本版支持范围。
+**程序和完整知识库均已公开，可直接从 GitHub Release 下载。** 知识库包含 331 篇文章、7317 条记录、3433 张图片，数据 ZIP 约 435 MiB。无需再向维护者索取文件或从另一台电脑传输。程序和数据分成两个 ZIP，安装时都需要；纯网页版聊天工具不在本版支持范围。
 
 ## 新手从这里开始
 
-1. 从 [v0.1.0 Release](https://github.com/zhangj1115/biotree-hollow/releases/tag/v0.1.0) 下载 `biotree-hollow-v0.1.0.zip` 与同名 `.sha256`。不要把自动生成的 Source code.zip 当作完整发行包。
-2. 向维护者取得 `biotree-hollow-data-v0.1.0.zip` 和 `biotree-hollow-data-v0.1.0.zip.sha256`。**这两个数据文件没有公开 GitHub 下载地址**；如果它们在另一台 Mac 上，先通过 U 盘、网盘私密分享等方式传到待安装的 Windows/Mac。
-3. 将 [通用安装提示语](prompts/INSTALL_AGENT.txt) 交给自己的 Agent；WorkBuddy 用户可使用 [WorkBuddy 安装提示语](prompts/WORKBUDDY.txt)。先填写提示语开头的两个数据文件在当前电脑上的完整路径，再交给 Agent；不要填另一台电脑的路径。
-4. 无法让 Agent 执行终端命令时，按 [手动安装说明](docs/INSTALL.md) 操作。
-5. 安装后新开聊天，使用下面的验收问题，并要求实际调用工具、阅读原文和引用来源。
+把下面这段话直接交给你的 Agent：
+
+> 请按照 https://github.com/zhangj1115/biotree-hollow/blob/main/prompts/INSTALL_AGENT.txt 安装 biotree-hollow v0.1.0。请自行从 Release 下载程序和完整知识库，校验后接入当前客户端，并实际测试 BPCells NAMESPACE 报错的检索与原文引用。如果当前客户端是 WorkBuddy，请使用同目录的 WORKBUDDY.txt。
+
+也可手动从 [v0.1.0 Release](https://github.com/zhangj1115/biotree-hollow/releases/tag/v0.1.0) 下载四个文件：
+
+| 文件 | 用途 |
+|---|---|
+| [biotree-hollow-v0.1.0.zip](https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip) | 程序 |
+| [程序 ZIP.sha256](https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip.sha256) | 校验程序 |
+| [biotree-hollow-data-v0.1.0.zip](https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-data-v0.1.0.zip) | 完整知识库 |
+| [数据 ZIP.sha256](https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-data-v0.1.0.zip.sha256) | 校验知识库 |
+
+[通用安装提示语](prompts/INSTALL_AGENT.txt) · [WorkBuddy 安装提示语](prompts/WORKBUDDY.txt) · [手动安装说明](docs/INSTALL.md)
+
+程序 ZIP 保持首次发布的字节和校验值；其中旧版文档提到的“数据单独私下提供”，已被本页及 Release 的公开下载方式取代。请使用最新在线提示语。GitHub 自动生成的 Source code.zip 不包含数据。
+
+安装后新开聊天，要求实际调用工具、阅读原文和引用来源：
 
 > 请用 biotree-hollow 检索：我安装 BPCells 出现 `ERROR: a 'NAMESPACE' file is required`。先检查知识库是否已导入，再检索、阅读案例，说明排查步骤并引用原文。不要把历史案例说成已在我的电脑验证。
+
 
 ## 客户端
 
@@ -51,7 +65,7 @@ python3 -X utf8 kb.py search 'pthread_create() is 22' --format text
 ```sh
 python3 -X utf8 -m unittest discover -v
 python3 scripts/package.py program --output /outside/repo/biotree-hollow-v0.1.0.zip
-python3 scripts/package.py private-data --source-project /path/to/old-kb --output /outside/repo/biotree-hollow-data-v0.1.0.zip
+python3 scripts/package.py data --source-project /path/to/old-kb --output /outside/repo/biotree-hollow-data-v0.1.0.zip
 ```
 
 公开 CI 仅使用自建合成数据。原文和图片保留出处，不属于程序许可范围，见 [来源说明](SOURCE_NOTES.md)。

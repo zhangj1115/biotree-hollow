@@ -1,23 +1,21 @@
 请帮我在当前电脑安装 biotree-hollow v0.1.0，并接入当前本地 Agent。
 
-【我提供的两个本地文件：请先把占位内容替换为本机实际完整路径】
-知识库 ZIP：填写 biotree-hollow-data-v0.1.0.zip 的本地完整路径
-知识库校验文件：填写 biotree-hollow-data-v0.1.0.zip.sha256 的本地完整路径
+程序和完整知识库都已公开，请你直接下载。我不需要提前提供本地文件路径，也不需要从另一台电脑传输数据。
 
-这两个文件是维护者单独发送给我的，不在 GitHub 上。它们必须已经传到当前电脑，另一台 Mac 上的路径不能直接用于 Windows。
-例如 Windows 文件夹可以是 C:\bioqa-data，Mac 可以是 ~/Downloads。目录只是示例，请使用我填写的实际路径。不要根据程序下载链接拼出数据包的 GitHub 地址。
-
-【程序从 GitHub 下载】
-仓库与说明：https://github.com/zhangj1115/biotree-hollow
+【下载地址，共四个文件】
 程序 ZIP：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip
 程序校验：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-v0.1.0.zip.sha256
-以上两个下载链接仅用于程序，不包含完整知识库。
+完整知识库 ZIP：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-data-v0.1.0.zip
+数据校验：https://github.com/zhangj1115/biotree-hollow/releases/download/v0.1.0/biotree-hollow-data-v0.1.0.zip.sha256
+
+仓库与最新版说明：https://github.com/zhangj1115/biotree-hollow
+知识库 ZIP 约 435 MiB，包含 331 篇文章、7317 条记录及 3433 张图片。程序 ZIP 保持首次发布版本；其中“知识库由维护者私下提供”等旧说明已被这些公开数据链接取代。
 
 请实际完成以下操作：
-1. 确定当前客户端和系统，阅读仓库 docs/INSTALL.md 与 docs/CLIENTS.md。先检查我填写的两个本地数据文件。如果尚未填写或文件不存在，告诉我需要先传入当前电脑，再提供路径；可以继续安装程序，但不能声称知识库已可用。
-2. 下载程序及其校验文件，核对 SHA256，解压到长期保留的短路径。优先复用兼容 Python 3.9+ 和 SQLite FTS5；缺少时按文档建立独立环境，不修改其他分析环境。
-3. 运行 install.py install --client 对应客户端，再运行 install.py import-data --archive "我提供的数据 ZIP 路径" --sha256 "我提供的数据校验文件路径"。Mac 可用 python3 -X utf8，Windows 可用 py -3 -X utf8；Conda 环境使用该环境的 python。不要手工解压数据包，也不要把数据包上传到 Skill 页面。
+1. 确定当前客户端和系统，阅读仓库 main 分支 docs/INSTALL.md 与 docs/CLIENTS.md。自行下载上述四个文件到本机；下载失败时报告具体错误，不要编造成功或改为向我要本地数据。已有文件可在校验通过后复用。
+2. 对程序和数据分别核对对应 SHA256，程序解压到长期保留的短路径。优先复用兼容 Python 3.9+ 和 SQLite FTS5；缺少时按文档建立独立环境，不修改其他分析环境。
+3. 在程序目录运行 install.py install --client 对应客户端，再运行 install.py import-data --archive "刚下载的数据 ZIP 的本机路径" --sha256 "刚下载的数据校验文件的本机路径"。Mac 可用 python3 -X utf8，Windows 可用 py -3 -X utf8；Conda 环境使用该环境的 python。不要手工解压数据包，不要把数据包上传到 Skill 页面。
 4. 保留其他 MCP、Skill 和规则，同名冲突先检查归属并备份。完成客户端需要的配置导入、信任和启用。需要我点击界面时说明准确步骤。
 5. 运行 install.py check，再在当前 Agent 实际调用 get_bio_kb_status、search_bio_qa、read_bio_entry。搜索 BPCells NAMESPACE 和 pthread_create() is 22，阅读原文并给出至少一个完整回答与真实来源引用；对含图条目检查原图。
 6. 分别报告“配置完成”“独立自检通过”“当前 Agent 实际调用通过”。工具暂时不可见时说明重连步骤；用 CLI 检索就明确标注 CLI，不冒充 MCP 已连接。历史修复未在我的环境执行时也应明确说明。
-7. 最后报告安装目录、程序和数据版本、客户端、接入方式及尚未完成的步骤。不公开上传私有数据、原文、截图或配置备份。
+7. 最后报告安装目录、程序和数据版本、客户端、接入方式及尚未完成的步骤。不要公开上传个人配置、账号凭据、私人研究数据或配置备份。

@@ -2,7 +2,7 @@
 
 ## 下载与校验
 
-从 GitHub v0.1.0 Release 下载程序 ZIP 和 `.sha256`。数据 ZIP 与校验文件由维护者单独提供。公开下载程序不能获得完整语料。
+从 [GitHub v0.1.0 Release](https://github.com/zhangj1115/biotree-hollow/releases/tag/v0.1.0) 下载程序 ZIP、程序 `.sha256`、完整数据 ZIP 和数据 `.sha256`，共四个文件。程序和数据均已公开，不需要另找维护者或预先准备本地数据。
 
 程序建议解压到固定的短路径：Windows 如 `C:\bioqa\biotree-hollow`，Mac 如 `~/biotree-hollow`。不要在临时目录安装后删除程序。数据包交给导入程序处理，不必手动解压。建议保留至少 3 GB 可用磁盘空间。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build allowlisted public program archives or a private corpus archive."""
+"""Build allowlisted program archives and separately distributed corpus archives."""
 import argparse
 import collections
 import hashlib
